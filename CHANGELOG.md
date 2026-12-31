@@ -2,6 +2,11 @@
 
 A concise history of user-visible changes. Detailed per-version test logs were removed from the documentation; the current verification summary lives in the READMEs.
 
+## 0.10.1
+
+- Published the plugin to npm as `dsh-idea-refiner` (unscoped). Removed the private flag, added public publish configuration and npm keywords, and updated the bundle patch and client module id to the new package name.
+- Added npm installation instructions to the READMEs and added the `dsh-plugin` GitHub topic.
+
 ## 0.10.0
 
 - Refine no longer ships with a product-specific default endpoint or model. First use opens Model settings and asks users to configure their own OpenAI-compatible service.

@@ -2,9 +2,9 @@
 
 A plugin for DeepSeek Harness (DSH) that turns rough spoken or typed thoughts into concise, precise, editable prompts. It also includes an experimental fully-local continuous voice chat and one-click setup for two Chinese Piper voices.
 
-[中文](README.md) · [Voice chat guide](docs/VOICE_CHAT.en.md) · [中文语音说明](docs/VOICE_CHAT.md) · [Changelog](CHANGELOG.md)
+[npm](https://www.npmjs.com/package/dsh-idea-refiner) · [中文](README.md) · [Voice chat guide](docs/VOICE_CHAT.en.md) · [中文语音说明](docs/VOICE_CHAT.md) · [Changelog](CHANGELOG.md)
 
-> Built for DSH `0.4.0-rc.2`; current version `0.10.0`. Voice chat is experimental.
+> Built for DSH `0.4.0-rc.2`; current version `0.10.1`. Voice chat is experimental.
 
 ## Features
 
@@ -25,8 +25,18 @@ A plugin for DeepSeek Harness (DSH) that turns rough spoken or typed thoughts in
 
 ## Installation
 
+### Install from npm (recommended)
+
+1. In DSH, open **Plugins → Add plugin** and enter `dsh-idea-refiner` in the package field, or `dsh-idea-refiner@0.10.1` to pin this version. Choose the npm registry and complete the installation when prompted.
+2. Alternatively, call DSH `plugin_manager` `install_bundle` with the same package name.
+3. Once enabled, **⚙ Model settings**, **✨ Refine**, and **🎙 Voice chat** appear beside the composer.
+
+npm package page: <https://www.npmjs.com/package/dsh-idea-refiner>.
+
+### Install from a local folder
+
 1. Clone this repository or download and extract its ZIP.
-2. In DSH, open the **Plugins** page and add a local plugin, selecting the extracted `dsh-idea-refiner` folder. Alternatively, use DSH `plugin_manager` with `install_bundle` pointing at that folder.
+2. In DSH, open **Plugins → Add plugin** and select the extracted `dsh-idea-refiner` folder. Alternatively, use DSH `plugin_manager` with `install_bundle` pointing at that folder.
 3. Once enabled, **⚙ Model settings**, **✨ Refine**, and **🎙 Voice chat** appear beside the composer. To update, replace the folder contents and reload the plugin / restart DSH.
 
 ### Requirements
@@ -96,7 +106,7 @@ See the [Voice chat guide](docs/VOICE_CHAT.en.md) for complete details.
 
 ## Development and verification status
 
-- Version `0.10.0`; JavaScript syntax and metadata checks pass; the Chinese/English UI dictionaries have 243 keys each.
+- Version `0.10.1`; JavaScript syntax and metadata checks pass; the Chinese/English UI dictionaries have 243 keys each.
 - Verified on DSH `0.4.0-rc.2` on Windows: automatic listening on open, 5-second silence submit, final-answer catch-up reading, Piper x_low and medium download/verification/installation, automatic model addition and selection, and the medium UTF-8 stdin fix plus test playback.
 - User feedback: x_low sounds mediocre. Subjective quality of medium and full end-to-end “final reply read aloud / continue reading after steering” still need confirmation.
 - See [CHANGELOG.md](CHANGELOG.md) for a brief version history.

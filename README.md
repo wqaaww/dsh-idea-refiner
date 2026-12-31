@@ -2,9 +2,9 @@
 
 一个给 DeepSeek Harness（DSH）使用的插件：把口语化想法整理成简洁、精确、可编辑的提示词；附带完全本机的连续语音对话与两档 Piper 中文语音一键配置。
 
-[English](README.en.md) · [语音对话说明](docs/VOICE_CHAT.md) · [English voice guide](docs/VOICE_CHAT.en.md) · [变更摘要](CHANGELOG.md)
+[npm](https://www.npmjs.com/package/dsh-idea-refiner) · [English](README.en.md) · [语音对话说明](docs/VOICE_CHAT.md) · [English voice guide](docs/VOICE_CHAT.en.md) · [变更摘要](CHANGELOG.md)
 
-> 适配 DSH `0.4.0-rc.2`，当前版本 `0.10.0`。语音对话为实验功能。
+> 适配 DSH `0.4.0-rc.2`，当前版本 `0.10.1`。语音对话为实验功能。
 
 ## 功能
 
@@ -25,8 +25,18 @@
 
 ## 安装
 
+### 从 npm 安装（推荐）
+
+1. 在 DSH 的 **插件** 页点击 **添加插件**，在包名字段输入 `dsh-idea-refiner`；需要固定此版本时输入 `dsh-idea-refiner@0.10.1`。选择 npm 源并按提示安装、启用。
+2. 也可以在 DSH 中使用 `plugin_manager` 的 `install_bundle`，将目标设为同一个包名。
+3. 启用后，输入栏旁会出现 **⚙ 模型设置**、**✨ 精确化** 和 **🎙 语音对话**。
+
+npm 包页面：<https://www.npmjs.com/package/dsh-idea-refiner>。
+
+### 从本地目录安装
+
 1. 获取本仓库（克隆或下载 ZIP 后解压）。
-2. 在 DSH 的 **插件** 页面添加本地插件目录，选择解压后的 `dsh-idea-refiner` 文件夹；或在 DSH 中使用 `plugin_manager` 的 `install_bundle` 指向该文件夹。
+2. 在 DSH 的 **插件** 页点击 **添加插件** 并选择本地目录，选中解压后的 `dsh-idea-refiner` 文件夹；或使用 `plugin_manager` 的 `install_bundle` 指向该文件夹。
 3. 启用后，输入栏旁会出现 **⚙ 模型设置**、**✨ 精确化** 和 **🎙 语音对话**。更新插件时替换本目录内容并重新加载插件/重启 DSH。
 
 ### 前置条件
@@ -96,7 +106,7 @@
 
 ## 开发与验证状态
 
-- 版本 `0.10.0`；JavaScript 语法与元数据检查通过；中英文界面字典 243 个键一致。
+- 版本 `0.10.1`；JavaScript 语法与元数据检查通过；中英文界面字典 243 个键一致。
 - 已在 DSH `0.4.0-rc.2`、Windows 上验证：打开语音面板自动监听、5 秒静音提交、回答最终说明补读、Piper x_low 与 medium 的下载/校验/安装、安装后自动添加并选中、medium 的 UTF-8 中文 stdin 修复与试听触发。
 - 用户反馈 x_low 音质一般；medium 主观听感及完整“每轮最终答复朗读/插话后续读”仍待继续确认。
 - 简短版本历史见 [CHANGELOG.md](CHANGELOG.md)。

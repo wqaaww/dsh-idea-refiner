@@ -1,6 +1,6 @@
 # 依赖与运行时说明
 
-本文件说明运行 **dsh-idea-refiner 0.10.0** 所需和按需安装的组件。仓库只包含源码、安装器和文档；模型、Python 环境、TTS 程序和语音资源不在仓库中。
+本文件说明运行 **dsh-idea-refiner 0.10.1** 所需和按需安装的组件。仓库只包含源码、安装器和文档；模型、Python 环境、TTS 程序和语音资源不在仓库中。
 
 [English](DEPENDENCIES.en.md) · [返回 README](../README.md) · [语音对话说明](VOICE_CHAT.md)
 

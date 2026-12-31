@@ -1,9 +1,11 @@
 {
-  "name": "@local/dsh-idea-refiner",
-  "version": "0.10.0",
-  "private": true,
+  "name": "dsh-idea-refiner",
+  "version": "0.10.1",
   "type": "module",
   "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/wqaaww/dsh-idea-refiner.git"
@@ -13,6 +15,16 @@
     "url": "https://github.com/wqaaww/dsh-idea-refiner/issues"
   },
   "description": "Organize typed thoughts into concise, precise prompts and use experimental local voice chat in DSH. Voice chat starts listening when opened, waits through thinking pauses, sends speech automatically, lets you jump in by speaking, and can one-click download and configure a lightweight Chinese Piper voice (about 43 MB), or a higher-quality Huayan medium voice using an existing Python environment (about 600 MB installed); other TTS models remain user-added. Refined prompts are sent only after confirmation.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "prompt-engineering",
+    "voice-chat",
+    "speech-to-text",
+    "tts",
+    "piper"
+  ],
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",

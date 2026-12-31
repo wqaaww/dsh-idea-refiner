@@ -1,6 +1,6 @@
 # Voice chat and local TTS
 
-> Status: experimental, built for DSH `0.4.0-rc.2`, current plugin version `0.10.0`. Speech recognition reuses local SenseVoice; reading uses the system voice, a user-added local TTS model, or one-click Piper setup. This is not a full-duplex real-time speech model.
+> Status: experimental, built for DSH `0.4.0-rc.2`, current plugin version `0.10.1`. Speech recognition reuses local SenseVoice; reading uses the system voice, a user-added local TTS model, or one-click Piper setup. This is not a full-duplex real-time speech model.
 
 [中文](VOICE_CHAT.md) · [Back to README](../README.en.md)
 
@@ -91,7 +91,7 @@ The “Other lightweight reading models” section is text-only and contains no 
 
 ## Verification status
 
-- Plugin `0.10.0`: Chinese/English UI dictionaries match (243 keys); four JS files pass syntax checks and JSON metadata validates. Dependencies, pinned values, and the installation layout were checked against the installers; the verified Python 3.14.2 medium environment records 44 distributions.
+- Plugin `0.10.1`: Chinese/English UI dictionaries match (243 keys); four JS files pass syntax checks and JSON metadata validates. Dependencies, pinned values, and the installation layout were checked against the installers; the verified Python 3.14.2 medium environment records 44 distributions.
 - Verified x_low and medium installers: download, SHA-256 verification, extraction/install, automatic model addition and selection. The user heard x_low test playback. Medium installed successfully with Python 3.14 and 3.11 environments; after the Windows stdin fix (`-X utf8`), mixed Chinese/English test phrases all synthesized correctly.
 - Verified in the real DSH window: automatic listening on open, 5-second silence submit, final-explanation catch-up reading, manager opening during a reply, automatic selection after install, and test playback triggered without UI error.
 - Pending user confirmation: whether medium quality is satisfactory, and the full multi-turn experience of final-explanation catch-up reading and continuing to read after steering.

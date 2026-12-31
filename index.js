@@ -1,4 +1,4 @@
-// Host half of @local/dsh-idea-refiner.
+// Host half of dsh-idea-refiner.
 //
 // The browser composer sends the current draft and its model settings here;
 // this Host route calls an OpenAI-compatible local model service and returns

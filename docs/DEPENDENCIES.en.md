@@ -1,6 +1,6 @@
 # Dependencies and runtime notes
 
-This page lists the components required by **dsh-idea-refiner 0.10.0** and the optional components it downloads. The repository contains source code, installers, and documentation only; models, Python environments, TTS programs, and voice assets are not included.
+This page lists the components required by **dsh-idea-refiner 0.10.1** and the optional components it downloads. The repository contains source code, installers, and documentation only; models, Python environments, TTS programs, and voice assets are not included.
 
 [中文](DEPENDENCIES.md) · [Back to README](../README.en.md) · [Voice chat guide](VOICE_CHAT.en.md)
 

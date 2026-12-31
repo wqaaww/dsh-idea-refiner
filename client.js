@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-idea-refiner',
+  id: 'dsh-idea-refiner',
   factory(require) {
     const React = require('react')
     const h = React.createElement
