@@ -35,6 +35,7 @@ A plugin for DeepSeek Harness (DSH) that turns rough spoken or typed thoughts in
 - **Refine** — you must configure your own OpenAI-compatible model service. No endpoint or model is preselected on first use; clicking Refine opens **⚙ Model settings**, where you can choose a preset (llama.cpp, Ollama, LM Studio, vLLM, etc.) or enter your own address, list or type a model, and save.
 - **Speech recognition** — the official experimental DSH **Voice input** plugin configured with a host-local recognizer (SenseVoiceSmall INT8). Voice chat sends recordings only to a `location: "host-local"` recognizer and never falls back to cloud recognition. Download its model from the official Voice input plugin details page on first use.
 - **TTS** — nothing is bundled. Start with the system voice, one-click configure Piper, or add a local model manually. One-click configuration currently supports Windows only.
+- **Dependencies** — the plugin itself has no npm dependencies. See [Dependencies and runtime notes](docs/DEPENDENCIES.en.md) for DSH, Voice input, Refine, Python packages, external models/assets, versions, hashes, sources, and manual reproduction steps. The complete PyPI snapshot of the verified medium environment is in [requirements-medium.txt](requirements-medium.txt).
 
 ## Usage
 
@@ -71,7 +72,7 @@ See the [Voice chat guide](docs/VOICE_CHAT.en.md) for complete details.
 #### Local TTS options
 
 - **Piper Huayan x_low (about 43 MB, Windows)** — downloads the older standalone Piper runtime and a 16 kHz Chinese voice, verifies and extracts them, adds the model, and selects it. No Python required. This is a low-quality tier with limited naturalness.
-- **Piper Huayan medium (about 600 MB installed, Windows)** — requires an existing local Python 3.9–3.14 with venv/pip. It creates an isolated environment, installs `piper-tts[zh]==1.9.3`, downloads and verifies g2pW and the medium voice, then runs a warm-up synthesis. On success it adds and selects the model automatically. About 596 MB installed, no PyTorch, network required. Listen to judge whether it meets your quality expectations.
+- **Piper Huayan medium (about 600 MB installed, Windows)** — requires an existing local Python 3.9–3.14 with venv/pip. It creates an isolated environment, installs `piper-tts[zh]==1.9.3`, downloads and verifies g2pW and the medium voice, then runs a warm-up synthesis. On success it adds and selects the model automatically. About 596 MB installed, no PyTorch, network required. See [Dependencies and runtime notes](docs/DEPENDENCIES.en.md) for packages, non-pip assets, and manual setup. Listen to judge whether it meets your quality expectations.
 - **Manual setup** — add a loopback OpenAI-compatible `/audio/speech` service, or a local command/script that writes a WAV to `{output}` and can optionally read the text from stdin. See the [Voice chat guide](docs/VOICE_CHAT.en.md).
 - One-click install directories are `~/.dsh/idea-refiner/tts/piper` and `~/.dsh/idea-refiner/tts/piper-medium`. Removing the model entry from the UI does not delete downloaded files.
 
@@ -106,7 +107,8 @@ See the [Voice chat guide](docs/VOICE_CHAT.en.md) for complete details.
 - `client.js` — client UI (questions/preview, model settings, voice chat, local model manager).
 - `piper-installer.js` — x_low one-click installer (download, verification, ZIP extraction).
 - `piper-medium-installer.js` — medium one-click installer (Python environment, pip, g2pW, warm-up).
-- `locale/`, `docs/`, `icon.svg`, `cordis.patch.yml`.
+- `requirements-medium.txt` — complete pip snapshot verified for medium on Windows + Python 3.14.2 (not an installer input).
+- `locale/`, `icon.svg`, `cordis.patch.yml`, and `docs/` with screenshots, the [Voice chat guide](docs/VOICE_CHAT.en.md), [Dependencies and runtime notes](docs/DEPENDENCIES.en.md), and Chinese documentation.
 - Third-party models, Python environments, and TTS executables are not included in this repository; they are downloaded to the user's directory on demand.
 
 ## License

@@ -8,7 +8,7 @@
 
 - DSH 官方实验性 **语音输入** 插件已启用，并在其中选择 `location: "host-local"` 的识别器（SenseVoiceSmall INT8）。语音面板不会把录音发送到云端识别；没有本机识别器时会直接报错。
 - DSH 当前会话支持消息发送与 `steer`。不支持 `steer` 时会退化为“取消当前回答后发送新指令”。
-- 使用一键 TTS 时仅支持 **Windows**：x_low 无需 Python；medium 需要本机已有 Python 3.9–3.14（含 venv/pip）和网络。
+- 使用一键 TTS 时仅支持 **Windows**：x_low 无需 Python；medium 需要本机已有 Python 3.9–3.14（含 venv/pip）和网络。完整依赖、校验值与手动复现步骤见 [依赖与运行时说明](DEPENDENCIES.md)。
 
 ## 使用语音对话
 
@@ -54,7 +54,7 @@
 
 - 需要本机已有 **Python 3.9–3.14** 与 `venv`/`pip`；可用环境变量 `IDEA_REFINER_PYTHON` 指定解释器。当前未随插件分发 Python。
 - 安装目录：`~/.dsh/idea-refiner/tts/piper-medium`。安装器会：
-  1. 创建隔离虚拟环境，并用 pip 安装 `piper-tts[zh]==1.9.3`（不安装 PyTorch；安装后约 373 MB）；
+  1. 创建隔离虚拟环境，并用 pip 安装 `piper-tts[zh]==1.9.3`（由 pip 解析 onnxruntime、g2pW、transformers 等依赖；不安装 PyTorch；venv 安装后约 373 MB）；依赖说明和完整包快照见 [依赖与运行时说明](DEPENDENCIES.md) 与 [requirements-medium.txt](../requirements-medium.txt)。
   2. 下载并校验 `zh_CN-huayan-medium.onnx`（63,221,984 字节，22.05 kHz）、`.onnx.json` 与 g2pW 资源 `g2pw.tar.gz`（112,991,734 字节）；
   3. 用 Windows `tar.exe` 把 g2pW 解压到 `g2pW/`，核对 `g2pw.onnx` 大小（159,287,362 字节）；
   4. 用“你好。”做一次预热合成；首次会下载并缓存 `bert-base-chinese` 分词器；
@@ -92,7 +92,7 @@
 
 ## 验证状态
 
-- 插件 `0.10.0`：中英文界面键一致（243 个），四个 JS 文件语法与 JSON 检查通过。
+- 插件 `0.10.0`：中英文界面键一致（243 个），四个 JS 文件语法与 JSON 检查通过；依赖、下载值与安装布局已对照安装器核对；medium 的 Python 3.14.2 验证环境已记录 44 个发行包。
 - 已验证 x_low 和 medium 安装器的下载、SHA-256 校验、解压/安装、自动添加与选中；x_low 用户试听确认可听见；medium 用 Python 3.14 与 3.11 环境安装成功，修复 Windows stdin 编码问题（`-X utf8`）后中英文混排测试全部正常。
 - 已在真实 DSH 窗口确认：打开面板自动监听、5 秒静音提交、最终说明补读、模型管理回答中可打开、安装后自动选中和试听触发。
 - 待用户确认：medium 音质是否满意，以及多轮回答中最终说明补读、插话后续读的完整体验。

@@ -6,6 +6,7 @@ A concise history of user-visible changes. Detailed per-version test logs were r
 
 - Refine no longer ships with a product-specific default endpoint or model. First use opens Model settings and asks users to configure their own OpenAI-compatible service.
 - Added one-click setup for the higher-quality Piper Huayan medium Chinese voice (Windows, about 596 MB installed).
+- Documented runtime dependencies and external assets in `docs/DEPENDENCIES.md` / `docs/DEPENDENCIES.en.md`, and added `requirements-medium.txt` as the full pip snapshot of the verified Windows + Python 3.14.2 medium environment (not read by the installer).
 - Requires an existing local Python 3.9–3.14 with venv/pip; the installer creates an isolated environment, installs `piper-tts[zh]==1.9.3`, downloads and verifies g2pW and voice files, and warms up synthesis before adding and selecting the model.
 - Fixed medium synthesis on Windows by running Python with `-X utf8` for UTF-8 stdin.
 - Keeps x_low installed and selectable; medium is preferred when both are installed.

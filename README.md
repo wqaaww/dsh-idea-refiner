@@ -35,6 +35,7 @@
 - **精确化**：需要你自己配置一个 OpenAI 兼容的模型服务。首次使用时没有预设的 API 地址或模型名；点击“精确化”会自动打开 **⚙ 模型设置**，你可以选择预设（llama.cpp、Ollama、LM Studio、vLLM 等）或填写自己的地址，获取或填写模型后保存。
 - **语音识别**：DSH 官方实验性 **语音输入** 插件，并在其中配置本机识别器（SenseVoiceSmall INT8）。语音面板的录音只使用 `location: "host-local"` 的识别器，不会回退到云端识别；首次使用请按官方语音输入插件详情页下载识别模型。
 - **TTS**：插件不预装任何 TTS。可先用系统朗读，或在 **管理本地语音模型…** 里一键配置 Piper / 手动添加模型。一键配置目前仅支持 Windows。
+- **依赖清单**：插件本身没有 npm 依赖；DSH、语音输入、精确化、Python 包、外部模型/资源的版本、校验值、来源和手动复现步骤见 [依赖与运行时说明](docs/DEPENDENCIES.md)。medium 验证环境的完整 PyPI 包快照见 [requirements-medium.txt](requirements-medium.txt)。
 
 ## 使用
 
@@ -71,7 +72,7 @@
 #### 本地 TTS 选项
 
 - **一键 Piper Huayan x_low（约 43 MB，Windows）**：下载旧版独立 Piper 程序与 16 kHz 中文语音，自动校验、解压、添加并选中；不需要 Python。音质为低档，自然度有限。
-- **一键 Piper Huayan medium（安装约 600 MB，Windows）**：需要本机已有 Python 3.9–3.14（含 venv/pip），自动创建隔离环境、安装 `piper-tts[zh]==1.9.3`、下载并校验 g2pW 与 medium 语音、预热合成；成功后自动添加并选中。安装后约 596 MB，不含 PyTorch；需要网络。实际听感请自行试听判断。
+- **一键 Piper Huayan medium（安装约 600 MB，Windows）**：需要本机已有 Python 3.9–3.14（含 venv/pip），自动创建隔离环境、安装 `piper-tts[zh]==1.9.3`、下载并校验 g2pW 与 medium 语音、预热合成；成功后自动添加并选中。安装后约 596 MB，不含 PyTorch；需要网络。Python 依赖、非 pip 资源和手动安装方法见 [依赖与运行时说明](docs/DEPENDENCIES.md)。实际听感请自行试听判断。
 - **手动添加**：本机 OpenAI 兼容 `/audio/speech` 服务（仅回环地址），或本机命令/脚本（写 WAV 到 `{output}`，可选把文字写入 stdin）。详见 [语音对话说明](docs/VOICE_CHAT.md)。
 - 一键安装目录为 `~/.dsh/idea-refiner/tts/piper` 与 `~/.dsh/idea-refiner/tts/piper-medium`。删除模型列表条目不会删除已下载文件。
 
@@ -106,7 +107,8 @@
 - `client.js`：客户端 UI（提问/预览、模型设置、语音对话、本地模型管理）。
 - `piper-installer.js`：Piper x_low 一键安装器（下载、校验、ZIP 解压）。
 - `piper-medium-installer.js`：Piper medium 一键安装器（Python 环境、pip、g2pW、预热）。
-- `locale/`、`docs/`、`icon.svg`、`cordis.patch.yml`。
+- `requirements-medium.txt`：medium 在 Windows + Python 3.14.2 下验证过的完整 pip 包快照（不是安装器的输入）。
+- `locale/`、`icon.svg`、`cordis.patch.yml`，以及 `docs/` 中的截图、[语音对话说明](docs/VOICE_CHAT.md)、[依赖与运行时说明](docs/DEPENDENCIES.md) 和英文版文档。
 - 第三方模型、Python 环境和 TTS 可执行文件不在本仓库内，按需下载到用户目录。
 
 ## 许可证

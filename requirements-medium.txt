@@ -1,0 +1,58 @@
+# Known-good pip freeze for the Piper Huayan medium venv.
+# Captured on 2027-01-01 from the installer-created Windows environment using Python 3.14.2.
+# This is a snapshot, not a minimum-version policy or a cross-platform lock.
+#
+# The installer itself runs:
+#   python -m pip install "piper-tts[zh]==1.9.3"
+#
+# To reproduce this exact environment:
+#   python -m venv .venv
+#   .venv\Scripts\python.exe -m pip install -r requirements-medium.txt
+#
+# See docs/DEPENDENCIES.en.md or docs/DEPENDENCIES.md for sources, hashes,
+# non-pip assets, and the tokenizer downloaded during warm-up.
+
+annotated-doc==0.0.7
+annotated-types==0.9.0
+anyio==4.17.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+colorama==0.4.6
+filelock==4.7.0
+flatbuffers==26.12.11
+fsspec==2026.9.0
+g2pw==0.1.2
+h11==0.16.0
+hf-xet==1.8.0
+httpcore2==2.18.4
+httpx2==2.18.4
+huggingface_hub==2.9.0
+idna==3.22
+markdown-it-py==4.3.0
+mdurl==0.1.2
+numpy==2.6.0
+onnxruntime==1.32.0
+packaging==26.3
+pathvalidate==3.3.1
+piper-tts==1.9.3
+protobuf==7.37.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+Pygments==2.21.1
+PyYAML==6.0.4
+regex==2026.12.32
+requests==2.34.2
+rich==15.0.0
+safetensors==0.8.0
+sentence_stream==1.4.0
+shellingham==1.5.4
+tokenizers==0.23.3
+tqdm==4.70.1
+transformers==5.24.0
+truststore==0.10.5
+typer==0.35.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+unicode-rbnf==2.5.2
+urllib3==2.8.0

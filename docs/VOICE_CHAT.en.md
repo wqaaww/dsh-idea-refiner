@@ -8,7 +8,7 @@
 
 - The official experimental DSH **Voice input** plugin, configured with a `location: "host-local"` recognizer (SenseVoiceSmall INT8). Voice chat never sends recordings to cloud recognition and reports an error if no local recognizer is available.
 - The current DSH session must support message sending and `steer`. If `steer` is unsupported, the plugin cancels the current reply and sends the new instruction instead.
-- One-click TTS is currently **Windows-only**: x_low needs no Python; medium requires an existing local Python 3.9–3.14 (with venv/pip) and network access.
+- One-click TTS is currently **Windows-only**: x_low needs no Python; medium requires an existing local Python 3.9–3.14 (with venv/pip) and network access. See [Dependencies and runtime notes](DEPENDENCIES.en.md) for all dependencies, hashes, and manual reproduction steps.
 
 ## Using voice chat
 
@@ -53,7 +53,7 @@ Model settings (including an optional API key) are stored in browser `localStora
 
 - Requires an existing local **Python 3.9–3.14** with `venv`/`pip`. Set `IDEA_REFINER_PYTHON` to choose a specific interpreter. Python is not bundled.
 - Install directory: `~/.dsh/idea-refiner/tts/piper-medium`. The installer:
-  1. creates an isolated venv and installs `piper-tts[zh]==1.9.3` via pip (no PyTorch; about 373 MB installed);
+  1. creates an isolated venv and installs `piper-tts[zh]==1.9.3` via pip, letting pip resolve onnxruntime, g2pW, transformers, and other dependencies (no PyTorch; about 373 MB installed); see [Dependencies and runtime notes](DEPENDENCIES.en.md) and [`requirements-medium.txt`](../requirements-medium.txt);
   2. downloads and verifies `zh_CN-huayan-medium.onnx` (63,221,984 bytes, 22.05 kHz), its `.onnx.json`, and the g2pW archive `g2pw.tar.gz` (112,991,734 bytes);
   3. extracts g2pW into `g2pW/` with Windows `tar.exe` and checks `g2pw.onnx` (159,287,362 bytes);
   4. runs a warm-up synthesis of “你好。”; the first run downloads and caches the `bert-base-chinese` tokenizer;
@@ -91,7 +91,7 @@ The “Other lightweight reading models” section is text-only and contains no 
 
 ## Verification status
 
-- Plugin `0.10.0`: Chinese/English UI dictionaries match (243 keys); four JS files pass syntax checks and JSON metadata validates.
+- Plugin `0.10.0`: Chinese/English UI dictionaries match (243 keys); four JS files pass syntax checks and JSON metadata validates. Dependencies, pinned values, and the installation layout were checked against the installers; the verified Python 3.14.2 medium environment records 44 distributions.
 - Verified x_low and medium installers: download, SHA-256 verification, extraction/install, automatic model addition and selection. The user heard x_low test playback. Medium installed successfully with Python 3.14 and 3.11 environments; after the Windows stdin fix (`-X utf8`), mixed Chinese/English test phrases all synthesized correctly.
 - Verified in the real DSH window: automatic listening on open, 5-second silence submit, final-explanation catch-up reading, manager opening during a reply, automatic selection after install, and test playback triggered without UI error.
 - Pending user confirmation: whether medium quality is satisfactory, and the full multi-turn experience of final-explanation catch-up reading and continuing to read after steering.

@@ -32,6 +32,7 @@
     "README.en.md",
     "CHANGELOG.md",
     "LICENSE",
+    "requirements-medium.txt",
     "docs"
   ],
   "engines": {
